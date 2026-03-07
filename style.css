@@ -252,3 +252,59 @@ body {
     }
     .hero-slider { height: 50vh; }
 }
+/* --- Form Styling --- */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.contact-form input, 
+.contact-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+.contact-form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.btn-block {
+    width: 100%;
+    font-size: 1.1rem;
+    padding: 15px;
+}
+
+/* --- About Page Alternating Logic --- */
+.about-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    display: block;
+}
+
+/* On desktop, this helps the text align vertically with the image */
+.about-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* --- Final Responsive Quality Check --- */
+@media (max-width: 768px) {
+    /* Stack the alternating columns on mobile [cite: 18] */
+    .alternating {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    /* Ensure images always come before text on mobile for consistency */
+    .alternating:nth-child(even) {
+        flex-direction: column; 
+    }
+}
