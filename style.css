@@ -63,3 +63,118 @@ body {
     padding: 40px 0;
     background: #f4f4f4;
 }
+/* --- Hero Slider (CSS Only) --- [cite: 48, 170] */
+.hero-slider {
+    position: relative;
+    height: 500px;
+    overflow: hidden;
+    background: #222;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+/* For a basic CSS slider, we use an animation on a background container */
+.hero-slider::before {
+    content: "";
+    position: absolute;
+    width: 300%;
+    height: 100%;
+    display: flex;
+    /* [cite: 127] placeholder for 3 slides */
+    background: linear-gradient(90deg, #444 33.3%, #666 33.3%, #666 66.6%, #888 66.6%);
+    z-index: -1;
+    animation: slideMove 12s infinite ease-in-out;
+}
+
+@keyframes slideMove {
+    0%, 20% { transform: translateX(0); }
+    33%, 53% { transform: translateX(-33.33%); }
+    66%, 86% { transform: translateX(-66.66%); }
+    100% { transform: translateX(0); }
+}
+
+/* --- Services Cards --- [cite: 129, 172] */
+.card {
+    background: #fff;
+    padding: 30px;
+    border: 1px solid #eee;
+    text-align: center;
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* --- Gallery Grid --- [cite: 50, 148, 179] */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+}
+
+.gallery-grid img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 4px;
+    transition: opacity 0.3s;
+}
+
+.gallery-grid img:hover {
+    opacity: 0.8;
+}
+/* --- About Page Alternating Layout --- [cite: 141, 178] */
+.alternating {
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+/* --- Contact Form --- [cite: 51, 154, 180] */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.contact-form label {
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.contact-form input, 
+.contact-form textarea {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: 100%;
+}
+
+/* --- Responsive Breakpoints --- [cite: 18, 105, 191] */
+@media (max-width: 768px) {
+    .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+    }
+    
+    .nav-wrapper {
+        flex-direction: column;
+    }
+    
+    .nav-links {
+        margin-top: 20px;
+    }
+    
+    .nav-links li {
+        margin: 0 10px;
+    }
+
+    /* alternating layout stack on mobile [cite: 18] */
+    .alternating:nth-child(even) {
+        flex-direction: column-reverse;
+    }
+}
